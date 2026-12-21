@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Cast – {{ title }}</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Directors</th>
+        <th>Actors</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          {% if directors %}
+            <ul>
+              {% for d in directors %}
+                <li>{{ d['name'] }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <em>No directors listed</em>
+          {% endif %}
+        </td>
+
+        <td>
+          {% if actors %}
+            <ul>
+              {% for a in actors %}
+                <li>{{ a['name'] }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <em>No actors listed</em>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+{% endblock %}

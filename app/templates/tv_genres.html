@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>TV Shows by Genre</h1>
+
+  {% if genres %}
+    <ul>
+      {% for g in genres %}
+        <li>
+          <a href="{{ url_for('tvshows_by_genre', genre=g['genre']) }}">
+            {{ g['genre'] }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>We couldn't find any genre for any TV Shows.</p>
+  {% endif %}
+{% endblock %}

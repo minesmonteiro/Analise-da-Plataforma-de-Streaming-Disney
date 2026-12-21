@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-container">
+
+    <h1>Disney+ Collection</h1>
+
+    <p class="subtitle">Select a content type:</p>
+
+<div class="button-row">
+    <a href="{{ url_for('movies') }}" class="big-button">Movies</a>
+    <a href="{{ url_for('tvshows') }}" class="big-button">TV Shows</a>
+</div>
+
+
+{% endblock %}
+

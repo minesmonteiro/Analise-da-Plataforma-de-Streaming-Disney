@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Flask application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+
+  <body>
+
+    <nav class="top-nav">
+      {% block nav_links %}
+        {% if nav_mode == 'movies' %}
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('movies') }}">Movies</a>
+          <a href="{{ url_for('movie_ratings') }}">Ratings</a>
+          <a href="{{ url_for('movie_genres') }}">Genres</a>
+          <a href="{{ url_for('movie_countries') }}">Countries</a>
+          <a href="{{ url_for('movie_cast_people') }}">Cast</a>
+          <a href="{{ url_for('questions') }}">Questions</a>
+        {% elif nav_mode == 'tv' %}
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('tvshows') }}">TV Shows</a>
+          <a href="{{ url_for('tv_ratings') }}">Ratings</a>
+          <a href="{{ url_for('tv_genres') }}">Genres</a>
+          <a href="{{ url_for('tv_countries') }}">Countries</a>
+          <a href="{{ url_for('tv_cast_people') }}">Cast</a>
+          <a href="{{ url_for('questions') }}">Questions</a>
+        {% else %}
+          <!-- HOME -->
+          <a href="{{ url_for('index') }}">Home</a>
+
+          <!-- TABLE-BASED ENDPOINTS -->
+          <a href="{{ url_for('conteudos_disney_list') }}">Media Catalog</a>
+          <a href="{{ url_for('person_list') }}">Cast</a>
+          <a href="{{ url_for('genre_list') }}">Genres</a>
+          <a href="{{ url_for('rating_list') }}">Ratings</a>
+          <a href="{{ url_for('type_list') }}">Types</a>
+          <a href="{{ url_for('country_list') }}">Countries</a>
+
+          <!-- SQL QUESTIONS -->
+          <a href="{{ url_for('questions') }}">Questions</a>
+        {% endif %}
+      {% endblock %}
+    </nav>
+
+    <section class="content">
+      {% block content %}{% endblock %}
+    </section>
+
+  </body>
+</html>

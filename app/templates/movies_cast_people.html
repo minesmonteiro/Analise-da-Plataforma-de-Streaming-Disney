@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Movies by Cast</h1>
+
+  <h2>Actors</h2>
+  {% if actors %}
+    <ul>
+      {% for p in actors %}
+        <li>
+          <a href="{{ url_for('movies_by_person', role='actor', person_id=p['person_id']) }}">
+            {{ p['name'] }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No actors found.</p>
+  {% endif %}
+
+  <h2>Directors</h2>
+  {% if directors %}
+    <ul>
+      {% for p in directors %}
+        <li>
+          <a href="{{ url_for('movies_by_person', role='director', person_id=p['person_id']) }}">
+            {{ p['name'] }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No directors found.</p>
+  {% endif %}
+{% endblock %}

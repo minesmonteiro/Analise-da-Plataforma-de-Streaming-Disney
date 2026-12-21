@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{{ page_title or 'Movies' }}</h1>
+
+
+  {% if movies %}
+    <ul>
+      {% for m in movies %}
+        <li>
+          <a href="{{ url_for('movie_cast', show_id=m['show_id']) }}">
+            {{ m['title'] }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>We couldn't find any movies, sorry.</p>
+  {% endif %}
+{% endblock %}

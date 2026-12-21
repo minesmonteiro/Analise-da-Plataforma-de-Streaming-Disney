@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>TV Show Ratings</h1>
+
+<ul>
+{% for r in ratings %}
+  <li><a href="{{ url_for('tvshows_by_rating', rating=r['rating']) }}">{{ r['rating'] }}</a></li>
+{% endfor %}
+</ul>
+
+{% endblock %}

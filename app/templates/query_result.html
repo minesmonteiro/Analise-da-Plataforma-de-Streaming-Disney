@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Query {{ file_number }}</h1>
+
+  {% if error %}
+    <p><strong>Erro:</strong> {{ error }}</p>
+
+  {% else %}
+    <h3>SQL</h3>
+    <pre>{{ query }}</pre>
+
+    <h3>Results</h3>
+    {% if results %}
+      <table border="1" cellpadding="8">
+        <thead>
+          <tr>
+            {% for col in columns %}
+              <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in results %}
+            <tr>
+              {% for cell in row %}
+                <td>{{ cell }}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>A query não devolveu linhas.</p>
+    {% endif %}
+  {% endif %}
+
+  <p style="margin-top: 20px;">
+    <a href="{{ url_for('questions') }}">← Back to questions</a>
+  </p>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{{ show['title'] }}</h1>
+
+  <table>
+    <tbody>
+      <tr><th>Title</th><td>{{ show['title'] }}</td></tr>
+      {% if show['description'] %}<tr><th>Description</th><td>{{ show['description'] }}</td></tr>{% endif %}
+      {% if show['date_added'] %}<tr><th>Date Added</th><td>{{ show['date_added'] }}</td></tr>{% endif %}
+      {% if show['release_year'] %}<tr><th>Release Year</th><td>{{ show['release_year'] }}</td></tr>{% endif %}
+      {% if show['type_id'] == 'M' and show['duration_minutes'] %}<tr><th>Duration (minutes)</th><td>{{ show['duration_minutes'] }}</td></tr>{% endif %}
+      {% if show['type_id'] == 'S' and show['duration_seasons'] %}<tr><th>Seasons</th><td>{{ show['duration_seasons'] }}</td></tr>{% endif %}
+      <tr><th>Type</th><td>{{ show['type_name'] }}</td></tr>
+      {% if show['rating'] %}<tr><th>Rating</th><td>{{ show['rating'] }}</td></tr>{% endif %}
+    </tbody>
+  </table>
+
+  <h2>Actors</h2>
+  {% if actors %}
+    <ul>
+      {% for actor in actors %}
+        <li>
+          {% if show['type_id'] == 'M' %}
+            <a href="{{ url_for('movies_by_person', role='actor', person_id=actor['person_id']) }}">
+              {{ actor['name'] }}
+            </a>
+          {% else %}
+            <a href="{{ url_for('tv_by_person', role='actor', person_id=actor['person_id']) }}">
+              {{ actor['name'] }}
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No actors found.</p>
+  {% endif %}
+
+  <h2>Directors</h2>
+  {% if directors %}
+    <ul>
+      {% for director in directors %}
+        <li>
+          {% if show['type_id'] == 'M' %}
+            <a href="{{ url_for('movies_by_person', role='director', person_id=director['person_id']) }}">
+              {{ director['name'] }}
+            </a>
+          {% else %}
+            <a href="{{ url_for('tv_by_person', role='director', person_id=director['person_id']) }}">
+              {{ director['name'] }}
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No directors found.</p>
+  {% endif %}
+
+  <h2>Genres</h2>
+  {% if genres %}
+    <ul>
+      {% for genre in genres %}
+        <li>
+          <a href="{% if show['type_id'] == 'M' %}{{ url_for('movies_by_genre', genre=genre['name']) }}{% else %}{{ url_for('tvshows_by_genre', genre=genre['name']) }}{% endif %}">
+            {{ genre['name'] }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No genres found.</p>
+  {% endif %}
+
+  <h2>Countries</h2>
+  {% if countries %}
+    <ul>
+      {% for country in countries %}
+        <li>
+          <a href="{% if show['type_id'] == 'M' %}{{ url_for('movies_by_country', country=country['name']) }}{% else %}{{ url_for('tv_by_country', country=country['name']) }}{% endif %}">
+            {{ country['name'] }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No countries found.</p>
+  {% endif %}
+
+  <p>
+    <a href="{{ url_for(back_endpoint) }}">Back</a>
+  </p>
+{% endblock %}

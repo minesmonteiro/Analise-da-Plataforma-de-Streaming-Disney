@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% set table_titles = {
+  'PERSON': 'Cast',
+  'GENRE': 'Genres',
+  'RATING': 'Ratings',
+  'TYPE': 'Types',
+  'CONTEUDOS_DISNEY': 'Media Catalog',
+  'COUNTRY': 'Countries'
+} %}
+
+{% set back_routes = {
+  'PERSON': 'person_list',
+  'GENRE': 'genre_list',
+  'RATING': 'rating_list',
+  'TYPE': 'type_list',
+  'CONTEUDOS_DISNEY': 'conteudos_disney_list',
+  'COUNTRY': 'country_list'
+} %}
+
+{% block content %}
+
+  <p style="margin-bottom:20px;">
+    <a href="{{ url_for(back_endpoint or back_routes.get(table_name, 'index')) }}">
+      <- Back
+    </a>
+  </p>
+
+  <h1>{{ table_titles.get(table_name, table_name) }} - Details</h1>
+
+  {% if record %}
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for key in record.keys() %}
+          <tr>
+            <td><strong>{{ key }}</strong></td>
+            <td>{{ record[key] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Details not found.</p>
+  {% endif %}
+
+  {% if related_sections %}
+    {% for section in related_sections %}
+      <h2 style="margin-top: 1.5rem;">{{ section.title }}</h2>
+      {% if section.rows and section.rows|length > 0 %}
+        {% set headers = section.headers if section.headers is defined and section.headers else section.rows[0].keys() %}
+        <table>
+          <thead>
+            <tr>
+              {% for col in headers %}
+                <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in section.rows %}
+              <tr>
+                {% for col in headers %}
+                  <td>{{ row[col]|safe }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No related records.</p>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+{% endblock %}
